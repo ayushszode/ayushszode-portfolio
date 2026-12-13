@@ -15,6 +15,7 @@ A dark, recruiter-focused data analytics portfolio built with **Next.js** for de
 - Responsive single-page recruiter homepage
 - Separate case-study pages for:
   - Consumer Credit Risk Platform
+  - Complaint Triage: NLP on Consumer Financial Complaints
   - Motor Insurance Pricing & Risk Analytics
   - FP&A Financial Performance & Budget Variance Analysis
   - Classic Models Sales Dashboard
