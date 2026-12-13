@@ -3,6 +3,7 @@ import Link from "next/link";
 const github = "https://github.com/ayushszode/cfpb-complaint-triage";
 const dashboard = "/cfpb-dashboard/index.html?theme=dark";
 const preview = "/images/cfpb-dashboard.png";
+const appShot = "/images/cfpb-app-review-queue.png";
 
 const kpis = [
   { label: "Complaints with text", value: "702,905", note: "Of 1,933,027 in two CFPB exports, Nov 2022 to Mar 2024" },
@@ -18,7 +19,7 @@ const sections = [
   { title: "Labels, and a mistake caught early", body: "High risk means fraud, scam, identity theft or unauthorised activity, taken from the Issue and Sub-issue the person picked on the form (3.0% of the sample). My first version of the rule put credit-report mix-ups (‘information belongs to someone else’) in the high group, which made up 84% of it. I found this by checking the labels before training, and fixed it. I also found and fixed a date bug that would have broken training, and a mismatch between the scored file and the metrics file." },
   { title: "Model and honest test", body: "A keyword rule is the baseline. The model is TF-IDF word features with logistic regression, reading the text only. The flag cut-off was chosen on validation data and applied unchanged to the test set (2 Feb to 31 Mar 2024). When both flag the same share of complaints (29.7%), the model catches 78.9% of the high-risk ones against 70.5% for the keyword rule (150 against 134 of 190). As a review queue, the top 2%, 5% and 10% by score are 26.7%, 19.5% and 12.8% truly high risk, which is 10.5, 7.7 and 5.1 times better than reading at random. Tuning the model strength on validation data made no real difference." },
   { title: "What it cannot do", body: "To catch 90% of high-risk complaints it has to flag 46% of all complaints, and only 5% of those flags are right, so it should be used as a ranked review queue, not a yes or no. Part of the reason is the label: it is the category the person clicked, and many write ‘I am a victim of identity theft’ but file under ‘Incorrect information on your report’. On the test set, 34% of the false alarms mention fraud or identity-theft words, against 10.5% of the complaints the model did not flag. About two thirds of false alarms do not, so the model also makes real errors. I did not hand-label complaints, so I cannot say how much of the gap each reason explains." },
-  { title: "Delivery", body: "A single-page results dashboard (light and dark mode, hover details, table view), a Streamlit app that shows a review priority instead of a yes or no, trained models in the repository, and 18 automated tests. The app code is tested against the real models; a hosted demo and a Power BI version (the guide is in the repository) are not set up yet." },
+  { title: "Delivery", body: "A single-page results dashboard (light and dark mode, hover details, table view), a Streamlit app that shows a review priority instead of a yes or no (screenshot below), trained models in the repository, and 18 automated tests. A Power BI version (the guide is in the repository) is not set up yet." },
 ];
 
 export default function CfpbComplaintTriagePage(){return <main className="case"><div className="wrap">
@@ -29,6 +30,7 @@ export default function CfpbComplaintTriagePage(){return <main className="case">
   <div className="tags"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>TF-IDF</span><span>Logistic Regression</span><span>NLP</span><span>Streamlit</span><span>pytest</span></div>
   <div className="actions"><a className="btn" href={github} target="_blank">View GitHub ↗</a><a className="btn ghost" href={dashboard} target="_blank">Open results dashboard ↗</a></div>
   <a href={dashboard} target="_blank"><img className="casePreview" src={preview} alt="Results dashboard for the complaint triage project: headline numbers and review-queue charts"/></a>
+  <img className="casePreview" src={appShot} alt="Review queue tab of the Streamlit app: the highest-scoring test complaints with their scores and true labels"/>
   <div className="caseKpis">{kpis.map(k=><article key={k.label}><span>{k.label}</span><b>{k.value}</b><small>{k.note}</small></article>)}</div>
   <div className="caseSections">{sections.map((s,i)=><article key={s.title}><b>{String(i+1).padStart(2,"0")}</b><div><h2>{s.title}</h2><p>{s.body}</p></div></article>)}</div>
   <div className="integrityNote"><b>Accuracy note</b><p>Every number on this page comes from the project&apos;s own result files. The data is US and public (the CFPB redacts personal details), so this shows a method, not a UK regulatory tool. The risk labels are my own rule applied to the categories people chose, so they are a proxy for urgency, not a finding.</p></div>
